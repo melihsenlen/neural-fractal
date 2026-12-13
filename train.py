@@ -3,9 +3,9 @@ import pandas as pd
 from PIL import Image
 from torch.utils.data import DataLoader
 
-from architecture.config import load_config, path
-from architecture.model import NeuralFractal
-from architecture.targets import targets
+from fractal.config import load_config, path
+from fractal.model import NeuralFractal
+from fractal.targets import targets
 
 
 def render(model: torch.nn.Module, resolution: int, device: str) -> Image.Image:
