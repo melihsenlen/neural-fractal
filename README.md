@@ -29,7 +29,7 @@ It's a neural fractal approximator built with [PyTorch](https://pytorch.org/) th
 pip install -r requirements.txt
 ```
 
-## Learning a Fractal
+## Learning A Fractal
 
 The model is a function from a point to a color. It never sees the fractal's actual formula, only points and their true colors, a bit like learning a map by being dropped to random places and then drawing the whole picture from memory, except there is a little more to it...
 
