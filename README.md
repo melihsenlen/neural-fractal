@@ -53,12 +53,12 @@ The defaults train on the Julia preset for 30 epochs and render at 512x512:
 ```yaml
 model:
   frequencies: 6
-  hidden_dim: 256
-  num_layers: 4
+  hidden: 256
+  layers: 4
 
 dataset:
-  num_samples: 102400
-  batch_size: 1024
+  samples: 102400
+  batch: 1024
 
 training:
   epochs: 30
@@ -66,7 +66,7 @@ training:
 
 generation:
   resolution: 512
-  preset: "julia" # julia | mandelbrot | burning_ship | newton
+  preset: "julia" #  julia | mandelbrot | burning_ship | newton
 
 paths:
   live: "live/"
@@ -74,7 +74,7 @@ paths:
 ```
 
 - Keep the trailing slash on the `paths` entries, since file names are appended to them directly.
-- `batch_size` does not necessarily need to be proportional with `num_samples`.
+- `batch` does not necessarily need to be proportional with `samples`.
 
 ## Training & Results
 
