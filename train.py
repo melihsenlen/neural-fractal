@@ -3,7 +3,7 @@ import pandas as pd
 from PIL import Image
 from torch.utils.data import DataLoader
 
-from fractal.config import load_config, path
+from fractal.config import load, path
 from fractal.model import NeuralFractal
 from fractal.targets import targets
 
@@ -19,15 +19,14 @@ def render(model: torch.nn.Module, resolution: int, device: str) -> Image.Image:
 
 
 if __name__ == "__main__":
-    defaults = load_config("configs/default.yaml")
-    fractals = load_config("configs/fractal.yaml")
+    defaults = load("configs/default.yaml")
+    fractals = load("configs/fractal.yaml")
 
     model_params   = defaults["model"]
     dataset_params = defaults["dataset"]
 
     training   = defaults["training"]
     generation = defaults["generation"]
-    paths      = defaults["paths"]
 
     fractal    = fractals[generation["preset"]]
     resolution = generation["resolution"]
@@ -46,18 +45,19 @@ if __name__ == "__main__":
         model_params["num_layers"]
     ).to(device)
 
-    live_path = path(defaults, "live")
-    live_path.mkdir(exist_ok=True)
-    log_path  = path(defaults, "log")
-    log_path.mkdir(exist_ok=True)
+    live = path(defaults, "live")
+    live.mkdir(exist_ok=True)
+    log = path(defaults, "log")
+    log.mkdir(exist_ok=True)
 
     epochs    = training["epochs"]
     criterion = torch.nn.MSELoss()
     optimizer = torch.optim.Adam(model.parameters(), training["lr"])
 
-    loss_history = []
+    losses = []
     for epoch in range(epochs):
-        total_loss = 0
+        total = 0
+
         for coords in dataloader:
             coords = coords.to(device)
             target = targets(coords, fractal).to(device)
@@ -67,20 +67,20 @@ if __name__ == "__main__":
             loss.backward()
             optimizer.step()
             optimizer.zero_grad()
-            total_loss += loss.item()
+            total += loss.item()
 
-        avg_loss = total_loss / len(dataloader)
-        loss_history.append(avg_loss)
+        loss = total / len(dataloader)
+        losses.append(loss)
 
-        print(f"Epoch: {epoch + 1:>2}/{epochs} | Loss: {avg_loss:8.6f}")
+        print(f"Epoch: {epoch + 1:>2}/{epochs} | Loss: {loss:8.6f}")
 
         img = render(model, resolution, device)
-        img.save(live_path / "fractal.png")
+        img.save(live / "fractal.png")
 
         if (epoch + 1) % 10 == 0 or (epoch + 1) == epochs:
-            img.save((log_path / f"epoch_{epoch + 1}.png"))
+            img.save((log / f"epoch_{epoch + 1}.png"))
     
     pd.Series(
-        data=loss_history, name="loss", # data
-        index=pd.RangeIndex(1, (len(loss_history) + 1), name="epoch") # index
-    ).to_csv((log_path / "log.csv"))
+        data=losses, name="loss", # data
+        index=pd.RangeIndex(1, (len(losses) + 1), name="epoch") # index
+    ).to_csv((log / "log.csv"))

@@ -2,10 +2,10 @@ import yaml
 from pathlib import Path
 
 
-def load_config(config_path: str) -> dict:
-    path = Path(config_path)
+def load(config: str) -> dict:
+    path = Path(config)
     if not path.exists():
-        raise FileNotFoundError(f"Config file not found at: {config_path}")
+        raise FileNotFoundError(f"Config file not found at: {config}")
     with open(path) as y:
         return yaml.safe_load(y)
 
