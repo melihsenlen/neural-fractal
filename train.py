@@ -22,8 +22,8 @@ if __name__ == "__main__":
     defaults = load("configs/default.yaml")
     fractals = load("configs/fractal.yaml")
 
-    model_params   = defaults["model"]
-    dataset_params = defaults["dataset"]
+    architecture   = defaults["model"]
+    sizes          = defaults["dataset"]
 
     training   = defaults["training"]
     generation = defaults["generation"]
@@ -32,17 +32,17 @@ if __name__ == "__main__":
     resolution = generation["resolution"]
 
     dataloader = DataLoader(
-        (torch.rand(dataset_params["num_samples"], 2) - 0.5) * 4, # dataset
-        dataset_params["batch_size"], # batch_size
+        (torch.rand(sizes["samples"], 2) - 0.5) * 4, # dataset
+        sizes["batch"], # batch_size
         True # shuffle
     )
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     model = NeuralFractal(
-        model_params["frequencies"],
-        model_params["hidden_dim"],
-        model_params["num_layers"]
+        architecture["frequencies"],
+        architecture["hidden"],
+        architecture["layers"]
     ).to(device)
 
     live = path(defaults, "live")

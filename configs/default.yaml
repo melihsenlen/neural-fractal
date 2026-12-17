@@ -1,11 +1,11 @@
 model:
   frequencies: 6
-  hidden_dim: 256
-  num_layers: 4
+  hidden: 256
+  layers: 4
 
 dataset:
-  num_samples: 102400
-  batch_size: 1024
+  samples: 102400
+  batch: 1024
 
 training:
   epochs: 30
